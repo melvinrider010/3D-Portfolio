@@ -47,3 +47,9 @@ The `dist/` folder from `npm run build` is a static site — you can deploy it f
 
 - Update the `href` links in `src/data.js` and `src/components/Contact.jsx` if your email/phone/LinkedIn/GitHub change.
 - Colors, fonts, and spacing are all defined as CSS variables at the top of `src/styles/global.css` if you want to retheme.
+
+## Recent Activity
+
+<!--START_SECTION:activity-->
+<!--END_SECTION:activity-->
+
