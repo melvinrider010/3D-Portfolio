@@ -24,10 +24,10 @@
 }
 
 .about-me p {
-  font-size: 33px;
+  font-size: clamp(1.15rem, 4.2vw, 2.2rem);
   font-weight: 600;
-  line-height: 36px;
-  letter-spacing: 1px;
+  line-height: 1.35;
+  letter-spacing: 0.5px;
 }
 
 @media only screen and (min-width: 600px) {

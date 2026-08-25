@@ -56,9 +56,9 @@ const Work = () => {
       const rectLeft = workContainer.getBoundingClientRect().left;
       const rect = box[0].getBoundingClientRect();
       const parentWidth = box[0].parentElement!.getBoundingClientRect().width;
-      let padding: number =
-        parseInt(window.getComputedStyle(box[0]).padding) / 2;
-      translateX = rect.width * box.length - (rectLeft + parentWidth) + padding;
+      const style = window.getComputedStyle(box[0]);
+      let padding: number = (parseFloat(style.paddingLeft) || 30) / 2;
+      translateX = Math.max(0, rect.width * box.length - (rectLeft + parentWidth) + padding);
     }
 
     setTranslateX();

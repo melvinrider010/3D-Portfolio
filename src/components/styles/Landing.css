@@ -242,6 +242,29 @@ h2.landing-info-h2 {
     filter: blur(0);
   }
 }
+@media screen and (max-width: 480px) {
+  .landing-intro {
+    top: 8%;
+  }
+  .landing-intro h1 {
+    font-size: 24px;
+    line-height: 26px;
+  }
+  .landing-intro h2 {
+    font-size: 16px;
+  }
+  .landing-info h3 {
+    font-size: 16px;
+  }
+  h2.landing-info-h2 {
+    font-size: 25px;
+    line-height: 30px;
+    min-height: 38px;
+  }
+  .landing-info {
+    bottom: 25px;
+  }
+}
 @media screen and (min-width: 500px) {
   .landing-circle2 {
     display: block;

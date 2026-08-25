@@ -5,11 +5,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function setSplitText() {
   ScrollTrigger.config({ ignoreMobileResize: true });
-  if (window.innerWidth < 900) return;
   const paras = document.querySelectorAll(".para");
   const titles = document.querySelectorAll(".title");
 
-  const TriggerStart = window.innerWidth <= 1024 ? "top 60%" : "20% 60%";
+  const TriggerStart = window.innerWidth <= 600 ? "top 85%" : window.innerWidth <= 1024 ? "top 75%" : "20% 60%";
   const ToggleAction = "play pause resume reverse";
 
   paras.forEach((para) => {
