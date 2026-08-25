@@ -51,6 +51,6 @@ The `dist/` folder from `npm run build` is a static site — you can deploy it f
 ## Recent Activity
 
 <!--START_SECTION:activity-->
-1. 💪 Opened PR [#1](https://github.com/melvinrider010/CrowdSense/pull/1) in [melvinrider010/CrowdSense](https://github.com/melvinrider010/CrowdSense)
+1. 🎉 Merged PR [#1](https://github.com/melvinrider010/CrowdSense/pull/1) in [melvinrider010/CrowdSense](https://github.com/melvinrider010/CrowdSense)
 <!--END_SECTION:activity-->
 
