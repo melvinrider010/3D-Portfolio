@@ -479,6 +479,34 @@
     gap: 20px;
   }
 }
+
+/* Keep the horizontal project cards fully inside the pinned section on
+   shorter desktop viewports, instead of letting their content cross the
+   lower divider. */
+@media only screen and (max-height: 760px) and (min-width: 1025px) {
+  .work-section h2 {
+    margin-top: 56px;
+    margin-bottom: 16px;
+  }
+  .work-tools {
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+  .work-box {
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 52px;
+  }
+  .work-preview {
+    min-height: 0;
+    max-height: clamp(170px, 31vh, 230px);
+    aspect-ratio: 1.9;
+  }
+  .preview-screen {
+    min-height: 0;
+  }
+}
+
 /* @media only screen and (max-width: 900px) {
   .work-image img {
     max-height: 200px;
