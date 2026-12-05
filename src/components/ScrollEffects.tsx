@@ -35,8 +35,11 @@ const ScrollEffects = () => {
         if (node instanceof Element && node.matches(allRevealSelectors)) elements.push(node);
         node.querySelectorAll(allRevealSelectors).forEach((element) => elements.push(element));
         elements.forEach((element) => {
-          element.classList.add("scroll-reveal");
-          if (element.matches(headingSelector)) element.classList.add("scroll-heading-wipe");
+          if (element.matches(headingSelector)) {
+            element.classList.add("scroll-heading-wipe");
+          } else {
+            element.classList.add("scroll-reveal");
+          }
           observer?.observe(element);
         });
       };

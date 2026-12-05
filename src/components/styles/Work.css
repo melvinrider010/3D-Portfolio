@@ -84,10 +84,11 @@
   margin: 0;
 }
 .work-info p {
-  font-weight: 200;
-  color: rgba(242, 240, 232, 0.68);
+  font-weight: 400;
+  color: rgba(242, 240, 232, 0.86);
   margin: 0;
   margin-top: 3px;
+  line-height: 1.5;
 }
 .work-info > p {
   width: 90%;

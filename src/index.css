@@ -123,11 +123,17 @@ body.pointer-glow-enabled .pointer-glow {
   will-change: auto;
 }
 .scroll-heading-wipe {
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 760ms cubic-bezier(0.22, 0.68, 0, 1);
+  opacity: 1;
+  transform: none;
+  filter: none;
+  clip-path: none;
 }
 .scroll-heading-wipe.is-visible {
-  clip-path: inset(0 0 0 0);
+  animation: headingWipeIn 760ms cubic-bezier(0.22, 0.68, 0, 1) both;
+}
+@keyframes headingWipeIn {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
 }
 
 .container-main {
