@@ -91,60 +91,6 @@ a.contact-social {
   }
 }
 
-.contact-email-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.contact-email-row p {
-  overflow-wrap: anywhere;
-}
-.copy-email-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 42px;
-  padding: 8px 14px;
-  border: 1px solid rgba(242, 240, 232, 0.27);
-  border-radius: 999px;
-  color: var(--cream);
-  background: linear-gradient(135deg, rgba(117, 169, 158, 0.24), rgba(42, 54, 60, 0.78));
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.14), 0 8px 22px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 220ms ease, border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.copy-email-button svg {
-  flex: 0 0 auto;
-  font-size: 17px;
-}
-.copy-email-button:hover,
-.copy-email-button:focus-visible {
-  transform: translateY(-2px);
-  border-color: var(--teal);
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.18), 0 10px 28px rgba(0, 0, 0, 0.24), 0 0 20px rgba(117, 169, 158, 0.18);
-}
-.copy-email-button.is-copied {
-  border-color: rgba(117, 169, 158, 0.72);
-  background: linear-gradient(135deg, rgba(117, 169, 158, 0.56), rgba(42, 54, 60, 0.9));
-}
-.copy-email-button:focus-visible {
-  outline: 2px solid var(--teal);
-  outline-offset: 3px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .copy-email-button { transition: none; }
-  .copy-email-button:hover,
-  .copy-email-button:focus-visible { transform: none; }
-}
-
 @media only screen and (max-width: 600px) {
   .contact-section {
     width: 100%;
@@ -172,10 +118,5 @@ a.contact-social {
   .contact-box h2 {
     font-size: 17px;
     line-height: 1.5;
-  }
-  .contact-email-row {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
   }
 }
