@@ -1,6 +1,5 @@
 import * as THREE from "three";
 import { DRACOLoader, GLTF, GLTFLoader } from "three-stdlib";
-import { setCharTimeline, setAllTimeline } from "../../utils/GsapScroll";
 
 const setCharacter = (
   renderer: THREE.WebGLRenderer,
@@ -28,9 +27,6 @@ const setCharacter = (
           }
         });
         resolve(gltf);
-        setCharTimeline(character, camera);
-        setAllTimeline();
-
         const footR = character.getObjectByName("footR");
         if (footR) footR.position.y = 3.36;
         const footL = character.getObjectByName("footL");

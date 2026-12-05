@@ -19,8 +19,8 @@
   position: fixed;
   width: 300px;
   height: 300px;
-  background-color: #fb8dff;
-  box-shadow: inset -50px 40px 50px rgba(84, 0, 255, 0.6);
+  background-color: var(--teal);
+  box-shadow: inset -50px 40px 50px rgba(117, 169, 158, 0.45);
   filter: blur(60px);
   border-radius: 50%;
   animation: loadingCircle 5s linear infinite;
@@ -58,8 +58,8 @@
   display: none;
   width: 300px;
   height: 300px;
-  background-color: #fb8dff;
-  box-shadow: inset -50px 40px 50px rgba(84, 0, 255, 0.6);
+  background-color: var(--teal);
+  box-shadow: inset -50px 40px 50px rgba(117, 169, 158, 0.45);
   filter: blur(50px);
   border-radius: 50%;
   animation: loadingCircle2 5s linear infinite;
@@ -87,9 +87,9 @@
   width: 400px;
   height: 400px;
   z-index: 1;
-  background-color: #f59bf8;
+  background-color: var(--teal);
   transform: translate(-50%, 36%) scaleX(1.4);
-  box-shadow: inset 66px 35px 85px 0px rgba(85, 0, 255, 0.65);
+  box-shadow: inset 66px 35px 85px 0px rgba(117, 169, 158, 0.45);
   filter: blur(50px);
   border-radius: 50%;
   top: 50%;
@@ -172,11 +172,12 @@
 
 .landing-intro h1 {
   margin: 0;
-  letter-spacing: 2px;
-  font-size: 28px;
-  line-height: 28px;
+  letter-spacing: clamp(0.5px, 0.12vw, 2px);
+  font-size: clamp(1.6rem, 9vw, 2.8rem);
+  line-height: 1.08;
   font-weight: 500;
   font-family: "Geist", sans-serif;
+  white-space: nowrap;
 }
 
 /* .landing-intro h1 span {
@@ -187,6 +188,7 @@
   position: absolute;
   right: 50%;
   transform: translateX(50%);
+  width: min(100%, 92vw);
   bottom: 40px;
   top: inherit;
   z-index: 9;
@@ -213,8 +215,8 @@
   letter-spacing: 2px;
 }
 h2.landing-info-h2 {
-  color: #c481ff;
-  font-size: 42px;
+  color: var(--teal);
+  font-size: clamp(1.7rem, 3.3vw, 3.25rem);
   width: 100%;
   margin: 0;
   font-family: "Geist", sans-serif;
@@ -223,12 +225,16 @@ h2.landing-info-h2 {
   margin-left: 0;
   text-transform: uppercase;
   letter-spacing: 2px;
-  min-height: 50px;
+  min-height: 1.2em;
+  display: block;
+  line-height: 1.08;
+  overflow-wrap: normal;
 }
 .landing-role-text {
   display: inline-block;
   animation: fadeInRole 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
 }
 @keyframes fadeInRole {
   from {
@@ -247,8 +253,7 @@ h2.landing-info-h2 {
     top: 8%;
   }
   .landing-intro h1 {
-    font-size: 24px;
-    line-height: 26px;
+    font-size: clamp(1.6rem, 9vw, 2.8rem);
   }
   .landing-intro h2 {
     font-size: 16px;
@@ -257,9 +262,8 @@ h2.landing-info-h2 {
     font-size: 16px;
   }
   h2.landing-info-h2 {
-    font-size: 25px;
-    line-height: 30px;
-    min-height: 38px;
+    font-size: clamp(1.5rem, 7vw, 2rem);
+    line-height: 1.08;
   }
   .landing-info {
     bottom: 25px;
@@ -279,15 +283,14 @@ h2.landing-info-h2 {
     font-size: 18px;
   }
   .landing-intro h1 {
-    font-size: 30px;
-    line-height: 30px;
+    font-size: clamp(2rem, 3.2vw, 3.2rem);
   }
   .landing-info h2 {
     font-size: 35px;
     line-height: 40px;
   }
   h2.landing-info-h2 {
-    font-size: 38px;
+    font-size: clamp(2rem, 3.3vw, 3.25rem);
   }
 }
 @media screen and (min-width: 768px) {
@@ -298,8 +301,7 @@ h2.landing-info-h2 {
     font-size: 25px;
   }
   .landing-intro h1 {
-    font-size: 40px;
-    line-height: 35px;
+    font-size: clamp(2rem, 3.2vw, 3.2rem);
   }
   .landing-info h3 {
     font-size: 25px;
@@ -309,14 +311,14 @@ h2.landing-info-h2 {
     line-height: 42px;
   }
   h2.landing-info-h2 {
-    font-size: 55px;
+    font-size: clamp(2rem, 3.3vw, 3.25rem);
   }
 }
 @media screen and (min-width: 1025px) {
   .character-model {
     height: 100vh;
     bottom: 0;
-    z-index: 11;
+    z-index: 1;
     position: fixed;
   }
   .character-model::after,
@@ -338,6 +340,7 @@ h2.landing-info-h2 {
     transform: translate(0%, -50%);
     right: auto;
     left: 65%;
+    width: min(32vw, 520px);
     max-width: 32vw;
   }
 }
@@ -357,6 +360,7 @@ h2.landing-info-h2 {
     transform: translate(0%, -50%);
     right: auto;
     left: 68%;
+    width: min(30vw, 560px);
     max-width: 30vw;
   }
 }
@@ -365,8 +369,7 @@ h2.landing-info-h2 {
     font-size: 24px;
   }
   .landing-intro h1 {
-    font-size: 44px;
-    line-height: 44px;
+    font-size: clamp(2rem, 3.2vw, 3.2rem);
   }
   .landing-info h3 {
     font-size: 24px;

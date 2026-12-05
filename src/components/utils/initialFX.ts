@@ -45,7 +45,7 @@ export function initialFX() {
     mainElem.classList.add("main-active");
   }
   gsap.to("body", {
-    backgroundColor: "#0b080c",
+    backgroundColor: "#20282d",
     duration: 0.5,
     delay: 0.2,
   });

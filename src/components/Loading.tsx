@@ -1,103 +1,78 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./styles/Loading.css";
 import { useLoading } from "../context/LoadingProvider";
+import DustNameReveal from "./DustNameReveal";
 
-import Marquee from "react-fast-marquee";
+const REVEAL_DURATION = 5000;
+const MAX_LOADING_SCREEN_MS = 7000;
+const EXIT_DURATION_MS = 650;
 
 const Loading = ({ percent }: { percent: number }) => {
   const { setIsLoading } = useLoading();
-  const [loaded, setLoaded] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [clicked, setClicked] = useState(false);
-
-  if (percent >= 100 && !loaded) {
-    setTimeout(() => {
-      setLoaded(true);
-      setTimeout(() => {
-        setIsLoaded(true);
-      }, 400);
-    }, 200);
-  }
+  const [revealComplete, setRevealComplete] = useState(false);
+  const [deadlineReached, setDeadlineReached] = useState(false);
+  const [exiting, setExiting] = useState(false);
+  const transitionStarted = useRef(false);
 
   useEffect(() => {
-    import("./utils/initialFX").then((module) => {
-      if (isLoaded) {
-        setClicked(true);
-        setTimeout(() => {
-          if (module.initialFX) {
-            module.initialFX();
-          }
-          setIsLoading(false);
-        }, 400);
-      }
-    });
-  }, [isLoaded]);
+    const deadline = window.setTimeout(() => setDeadlineReached(true), MAX_LOADING_SCREEN_MS);
+    return () => window.clearTimeout(deadline);
+  }, []);
 
-  function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
-    const { currentTarget: target } = e;
-    const rect = target.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    target.style.setProperty("--mouse-x", `${x}px`);
-    target.style.setProperty("--mouse-y", `${y}px`);
-  }
+  useEffect(() => {
+    if (transitionStarted.current || !revealComplete || (percent < 100 && !deadlineReached)) return;
+    transitionStarted.current = true;
+
+    // Release native page scrolling even when the 3D model has not finished loading.
+    document.body.style.overflowY = "auto";
+    import("./utils/initialFX")
+      .then((module) => module.initialFX?.())
+      .catch(() => undefined);
+
+    setExiting(true);
+    window.setTimeout(() => setIsLoading(false), EXIT_DURATION_MS);
+  }, [deadlineReached, percent, revealComplete, setIsLoading]);
+
+  const displayPercent = deadlineReached ? 100 : percent;
+  const statusLabel = deadlineReached
+    ? "OPENING PORTFOLIO"
+    : percent >= 100
+      ? "READY TO EXPLORE"
+      : "PREPARING YOUR EXPERIENCE";
 
   return (
-    <>
-      <div className="loading-header">
-        <a href="/#" className="loader-title" data-cursor="disable">
-          MSM
-        </a>
-        <div className={`loaderGame ${clicked && "loader-out"}`}>
-          <div className="loaderGame-container">
-            <div className="loaderGame-in">
-              {[...Array(27)].map((_, index) => (
-                <div className="loaderGame-line" key={index}></div>
-              ))}
-            </div>
-            <div className="loaderGame-ball"></div>
-          </div>
+    <div className={`loading-screen ${exiting ? "loading-screen-exit" : ""}`}>
+      <DustNameReveal
+        duration={REVEAL_DURATION}
+        onRevealComplete={() => setRevealComplete(true)}
+      />
+      <h1 className="loading-accessible-title">Melvin S Moses</h1>
+      <div className="loading-footer" aria-hidden="true">
+        <span>{statusLabel}</span>
+        <div className="loading-progress-track">
+          <div className="loading-progress-fill" style={{ width: `${displayPercent}%` }} />
         </div>
+        <span>{Math.round(displayPercent)}%</span>
       </div>
-      <div className="loading-screen">
-        <div className="loading-marquee">
-          <Marquee>
-            <span> SQL DEVELOPER</span> <span>DATA ENGINEER</span>
-            <span> DATABASE DEVELOPER</span> <span>MELVIN S MOSES</span>
-          </Marquee>
-        </div>
-        <div
-          className={`loading-wrap ${clicked && "loading-clicked"}`}
-          onMouseMove={(e) => handleMouseMove(e)}
-        >
-          <div className="loading-hover"></div>
-          <div className={`loading-button ${loaded && "loading-complete"}`}>
-            <div className="loading-container">
-              <div className="loading-content">
-                <div className="loading-content-in">
-                  Loading <span>{percent}%</span>
-                </div>
-              </div>
-              <div className="loading-box"></div>
-            </div>
-            <div className="loading-content2">
-              <span>Welcome</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </>
+      <span className="loading-status" role="status" aria-live="polite">
+        {deadlineReached
+          ? "Opening portfolio"
+          : percent >= 100
+            ? "Experience ready"
+            : `Loading portfolio, ${Math.round(percent)} percent`}
+      </span>
+    </div>
   );
 };
 
 export default Loading;
 
 export const setProgress = (setLoading: (value: number) => void) => {
-  let percent: number = 0;
+  let percent = 0;
 
   let interval = setInterval(() => {
     if (percent < 90) {
-      let rand = Math.round(Math.random() * 5) + 3;
+      const rand = Math.round(Math.random() * 5) + 3;
       percent = Math.min(90, percent + rand);
       setLoading(percent);
     } else {

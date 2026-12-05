@@ -1,4 +1,4 @@
-import { lazy, PropsWithChildren, Suspense, useEffect, useState } from "react";
+import { lazy, PropsWithChildren, Suspense, useEffect, useRef, useState } from "react";
 import About from "./About";
 import Career from "./Career";
 import Contact from "./Contact";
@@ -6,6 +6,7 @@ import Cursor from "./Cursor";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
 import SocialIcons from "./SocialIcons";
+import ScrollEffects from "./ScrollEffects";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import setSplitText from "./utils/splitText";
@@ -17,6 +18,8 @@ const MainContainer = ({ children }: PropsWithChildren) => {
   const [isDesktopView, setIsDesktopView] = useState<boolean>(
     window.innerWidth > 1024
   );
+  const [shouldLoadTechStack, setShouldLoadTechStack] = useState(false);
+  const techStackSlotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const resizeHandler = () => {
@@ -29,10 +32,31 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     return () => {
       window.removeEventListener("resize", resizeHandler);
     };
-  }, [isDesktopView]);
+  }, []);
+
+  useEffect(() => {
+    const slot = techStackSlotRef.current;
+    if (!slot) return;
+    if (!("IntersectionObserver" in window)) {
+      setShouldLoadTechStack(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadTechStack(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "1000px 0px" }
+    );
+    observer.observe(slot);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="container-main">
+      <ScrollEffects />
       <Cursor />
       <Navbar />
       <SocialIcons />
@@ -45,9 +69,13 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <WhatIDo />
             <Career />
             <Work />
-            <Suspense fallback={<div className="loading-tech">Loading Techstack....</div>}>
-              <TechStack />
-            </Suspense>
+            <div className="techstack-slot" ref={techStackSlotRef}>
+              {shouldLoadTechStack && (
+                <Suspense fallback={<div className="loading-tech">Loading Techstack...</div>}>
+                  <TechStack />
+                </Suspense>
+              )}
+            </div>
             <Contact />
           </div>
         </div>

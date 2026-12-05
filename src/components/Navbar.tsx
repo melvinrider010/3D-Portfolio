@@ -44,11 +44,11 @@ const Navbar = () => {
           MSM
         </a>
         <a
-          href="mailto:Melum9616@gmail.com"
+          href="mailto:melvinmoses.dev@gmail.com"
           className="navbar-connect"
           data-cursor="disable"
         >
-          Melum9616@gmail.com
+          melvinmoses.dev@gmail.com
         </a>
         <ul>
           <li>

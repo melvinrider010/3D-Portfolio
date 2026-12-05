@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import setCharacter from "./utils/character";
 import setLighting from "./utils/lighting";
@@ -12,6 +12,7 @@ import {
 } from "./utils/mouseUtils";
 import setAnimations from "./utils/animationUtils";
 import { setProgress } from "../Loading";
+import { setCharTimeline, setAllTimeline } from "../utils/GsapScroll";
 
 const Scene = () => {
   const canvasDiv = useRef<HTMLDivElement | null>(null);
@@ -19,7 +20,6 @@ const Scene = () => {
   const sceneRef = useRef(new THREE.Scene());
   const { setLoading } = useLoading();
 
-  const [character, setChar] = useState<THREE.Object3D | null>(null);
   useEffect(() => {
     if (canvasDiv.current) {
       let rect = canvasDiv.current.getBoundingClientRect();
@@ -32,7 +32,7 @@ const Scene = () => {
         antialias: true,
       });
       renderer.setSize(container.width, container.height);
-      renderer.setPixelRatio(window.devicePixelRatio);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1;
       canvasDiv.current.appendChild(renderer.domElement);
@@ -45,6 +45,13 @@ const Scene = () => {
       let headBone: THREE.Object3D | null = null;
       let screenLight: any | null = null;
       let mixer: THREE.AnimationMixer;
+      let disposed = false;
+      let isVisible = true;
+      let animationFrameId = 0;
+      let resizeHandler: (() => void) | undefined;
+      let cleanupHover: (() => void) | undefined;
+      let cleanupCharacterTimeline: (() => void) | undefined;
+      let cleanupCareerTimeline: (() => void) | undefined;
 
       const clock = new THREE.Clock();
 
@@ -53,13 +60,16 @@ const Scene = () => {
       const { loadCharacter } = setCharacter(renderer, scene, camera);
 
       loadCharacter().then((gltf) => {
-        if (gltf) {
+        if (gltf && !disposed) {
           const animations = setAnimations(gltf);
-          hoverDivRef.current && animations.hover(gltf, hoverDivRef.current);
+          cleanupHover = hoverDivRef.current
+            ? animations.hover(gltf, hoverDivRef.current)
+            : undefined;
           mixer = animations.mixer;
-          let character = gltf.scene;
-          setChar(character);
+          const character = gltf.scene;
           scene.add(character);
+          cleanupCharacterTimeline = setCharTimeline(character, camera);
+          cleanupCareerTimeline = setAllTimeline();
           headBone = character.getObjectByName("spine006") || null;
           screenLight = character.getObjectByName("screenlight") || null;
           progress.loaded().then(() => {
@@ -68,9 +78,8 @@ const Scene = () => {
               animations.startIntro();
             }, 400);
           });
-          window.addEventListener("resize", () =>
-            handleResize(renderer, camera, canvasDiv, character)
-          );
+          resizeHandler = () => handleResize(renderer, camera, canvasDiv);
+          window.addEventListener("resize", resizeHandler);
         }
       }).catch((err) => {
         console.error("Error loading character:", err);
@@ -102,7 +111,8 @@ const Scene = () => {
         landingDiv.addEventListener("touchend", onTouchEnd, { passive: true });
       }
       const animate = () => {
-        requestAnimationFrame(animate);
+        animationFrameId = 0;
+        if (disposed || !isVisible) return;
         if (headBone) {
           handleHeadRotation(
             headBone,
@@ -119,14 +129,33 @@ const Scene = () => {
           mixer.update(delta);
         }
         renderer.render(scene, camera);
+        animationFrameId = requestAnimationFrame(animate);
       };
-      animate();
+      let visibilityObserver: IntersectionObserver | undefined;
+      if ("IntersectionObserver" in window && canvasDiv.current) {
+        visibilityObserver = new IntersectionObserver(([entry]) => {
+          isVisible = entry.isIntersecting;
+          if (isVisible && !animationFrameId) {
+            animationFrameId = requestAnimationFrame(animate);
+          } else if (!isVisible && animationFrameId) {
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = 0;
+          }
+        });
+        visibilityObserver.observe(canvasDiv.current);
+      }
+      animationFrameId = requestAnimationFrame(animate);
       return () => {
+        disposed = true;
+        visibilityObserver?.disconnect();
+        cancelAnimationFrame(animationFrameId);
+        cleanupHover?.();
+        cleanupCharacterTimeline?.();
+        cleanupCareerTimeline?.();
+        if (resizeHandler) window.removeEventListener("resize", resizeHandler);
         scene.clear();
         renderer.dispose();
-        window.removeEventListener("resize", () =>
-          handleResize(renderer, camera, canvasDiv, character!)
-        );
+        renderer.forceContextLoss();
         if (canvasDiv.current) {
           canvasDiv.current.removeChild(renderer.domElement);
         }

@@ -34,13 +34,14 @@
 }
 .what-box-in {
   flex-direction: column;
-  height: 500px;
-  margin-left: 200px;
+  height: min(80vh, 640px);
+  width: min(100%, 600px);
+  margin-left: clamp(0px, 7vw, 120px);
   position: relative;
-  display: none;
+  display: flex;
 }
 .what-content {
-  width: 450px;
+  width: 100%;
   height: 33%;
   min-height: 50%;
   transition: 0.5s;
@@ -63,22 +64,24 @@
   padding: 10px 50px;
 }
 .what-content h3 {
-  font-size: 35px;
-  letter-spacing: 1px;
+  font-size: clamp(22px, 1.8vw, 29px);
+  line-height: 1.1;
+  letter-spacing: 0.4px;
+  text-wrap: balance;
   margin: 0;
 }
 .what-content p {
-  font-size: 14px;
-  line-height: 18px;
+  font-size: clamp(13px, 0.95vw, 15px);
+  line-height: 1.5;
   font-weight: 200;
-  letter-spacing: 0.7px;
+  letter-spacing: 0.2px;
 }
 .what-content h4 {
   font-weight: 300;
   letter-spacing: 1px;
   margin: 0px;
   font-size: 14px;
-  opacity: 0.3;
+  opacity: 0.58;
 }
 .what-content-in {
   opacity: 0;
@@ -206,7 +209,10 @@
 }
 .what-content-in {
   height: 100%;
-  overflow: hidden;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(117, 169, 158, 0.55) transparent;
 }
 .what-content-in h5 {
   font-weight: 300;
@@ -235,8 +241,8 @@
   font-size: 13px;
   font-weight: 400;
   padding: 2px 7px;
-  background-color: rgba(255, 255, 255, 0.15);
-  border: 1px solid #ffffff50;
+  background-color: rgba(242, 240, 232, 0.1);
+  border: 1px solid rgba(242, 240, 232, 0.35);
   border-radius: 30px;
 }
 @media only screen and (max-width: 1600px) {
@@ -249,10 +255,10 @@
     margin-right: 20%;
   }
   .what-box-in {
-    height: 400px;
+    height: min(78vh, 560px);
   }
   .what-content h3 {
-    font-size: 28px;
+    font-size: clamp(22px, 2vw, 27px);
   }
   .what-content {
     padding: 30px;
@@ -277,7 +283,7 @@
 }
 @media only screen and (max-width: 1400px) {
   .what-box-in {
-    margin-left: 50px;
+    margin-left: clamp(0px, 3vw, 45px);
   }
   .what-content {
     width: 380px;
@@ -290,8 +296,8 @@
     padding-bottom: 50px;
   }
   .what-box-in {
-    height: 500px;
-    margin-left: -50px;
+    height: 540px;
+    margin-left: 0;
   }
   .what-content {
     padding: 50px;
@@ -326,7 +332,8 @@
     justify-content: left;
   }
   .what-box:last-child {
-    height: 500px;
+    height: auto;
+    min-height: 540px;
   }
   .what-box {
     width: 500px;
@@ -337,18 +344,11 @@
     width: 100%;
   }
   .what-box-in {
-    margin-left: 0px;
-    height: 450px;
+    margin-left: 0;
+    height: 500px;
   }
   .what-content h5,
   .what-content-flex {
-    opacity: 0;
-    transition: 0.3s;
-  }
-  .what-noTouch:hover h5,
-  .what-content-active h5,
-  .what-noTouch:hover .what-content-flex,
-  .what-content-active .what-content-flex {
     opacity: 1;
   }
   .what-content {
@@ -371,7 +371,7 @@
     padding: 5px 30px;
   }
   .what-content h3 {
-    font-size: 25px;
+    font-size: clamp(20px, 5vw, 25px);
   }
 }
 @media only screen and (max-width: 550px) {
@@ -389,5 +389,130 @@
   .what-box h2 {
     font-size: 7rem;
     line-height: 6.8rem;
+  }
+}
+
+/* Five focused specialties fit into the existing interactive expertise panel. */
+.what-box-in {
+  overflow: hidden;
+}
+.what-box-in > .what-content {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+  padding: 10px 22px;
+  overflow: hidden;
+  transition: flex-grow 450ms cubic-bezier(0.2, 0.7, 0.2, 1), padding 450ms ease;
+}
+.what-box-in > .what-content:first-of-type {
+  flex-grow: 5;
+}
+.what-box-in > .what-content:hover,
+.what-box-in > .what-content:focus,
+.what-box-in > .what-content.what-content-active {
+  flex-grow: 5;
+  padding: 20px 28px;
+}
+.what-box-in:hover > .what-content:not(:hover),
+.what-box-in:focus-within > .what-content:not(:focus),
+.what-box-in > .what-content.what-sibling {
+  flex-grow: 1;
+  padding: 8px 18px;
+}
+.what-box-in:hover > .what-content.what-content-active:not(:hover) {
+  flex-grow: 1;
+  padding: 8px 18px;
+}
+.what-content-in {
+  min-height: 0;
+}
+.what-content h3 {
+  font-size: clamp(15px, 1.55vw, 25px);
+}
+.what-content:not(:hover):not(:focus):not(.what-content-active) .what-content-in > :not(h3, .what-arrow) {
+  opacity: 0;
+  visibility: hidden;
+}
+.what-content .what-content-in > :not(h3, .what-arrow) {
+  transition: opacity 220ms ease, visibility 220ms ease;
+}
+.what-box-in > .what-content:is(:hover, :focus, .what-content-active) {
+  background: linear-gradient(100deg, rgba(117, 169, 158, 0.1), rgba(117, 169, 158, 0.015) 72%, transparent);
+  box-shadow: inset 2px 0 0 var(--teal), 0 14px 42px rgba(0, 0, 0, 0.12);
+}
+.what-box-in > .what-content:is(:hover, :focus, .what-content-active) h3 {
+  color: var(--teal);
+  transition: color 240ms ease;
+}
+.what-box-in:hover > .what-content.what-content-active:not(:hover) {
+  background: transparent;
+  box-shadow: none;
+}
+.what-box-in:hover > .what-content.what-content-active:not(:hover) h3 {
+  color: var(--cream);
+}
+.what-content:is(:hover, :focus, .what-content-active) .what-tags {
+  animation: skillTagReveal 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.what-content .what-tags:nth-child(1) { animation-delay: 20ms; }
+.what-content .what-tags:nth-child(2) { animation-delay: 55ms; }
+.what-content .what-tags:nth-child(3) { animation-delay: 90ms; }
+.what-content .what-tags:nth-child(4) { animation-delay: 125ms; }
+.what-content .what-tags:nth-child(5) { animation-delay: 160ms; }
+.what-content .what-tags:nth-child(6) { animation-delay: 195ms; }
+.what-content .what-tags:nth-child(7) { animation-delay: 230ms; }
+.what-content .what-tags:nth-child(8) { animation-delay: 265ms; }
+.what-content .what-tags:nth-child(9) { animation-delay: 300ms; }
+.what-content .what-tags:nth-child(10) { animation-delay: 335ms; }
+@keyframes skillTagReveal {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media only screen and (max-width: 1024px) {
+  .what-box-in {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    gap: 14px;
+  }
+  .what-box-in > .what-content,
+  .what-box-in > .what-content:first-of-type,
+  .what-box-in > .what-content:hover,
+  .what-box-in > .what-content:focus,
+  .what-box-in > .what-content.what-content-active,
+  .what-box-in:hover > .what-content:not(:hover),
+  .what-box-in:focus-within > .what-content:not(:focus),
+  .what-box-in > .what-content.what-sibling {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 22px 24px;
+    overflow: visible;
+  }
+  .what-content:not(:hover):not(:focus):not(.what-content-active) .what-content-in > :not(h3, .what-arrow) {
+    opacity: 1;
+    visibility: visible;
+  }
+  .what-content-in {
+    height: auto;
+    overflow: visible;
+  }
+  .what-content h3 {
+    font-size: clamp(19px, 4vw, 25px);
+  }
+  .what-arrow {
+    display: none;
+  }
+  .what-box-in > .what-content:is(:hover, :focus, .what-content-active) {
+    background: linear-gradient(100deg, rgba(117, 169, 158, 0.08), transparent 85%);
+    box-shadow: inset 2px 0 0 var(--teal);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .what-content:is(:hover, :focus, .what-content-active) .what-tags {
+    animation: none;
   }
 }

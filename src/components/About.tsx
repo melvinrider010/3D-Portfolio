@@ -6,9 +6,7 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          I am an MCA candidate and passionate SQL Developer & Data Engineer based in Mysore, India. 
-          I have hands-on experience building and optimizing MySQL databases, complex stored procedures, and analytical reporting queries for ERP systems and mobile applications. 
-          I focus on building reliable, high-performance data systems, normalized relational models, and scalable database backends.
+          I'm a software developer and ERP architect based in Mysuru, India. At ELINFOS, I work on site at St. Philomena's College, designing and maintaining software that supports institutional operations. My experience spans ERP systems, Flutter apps, PHP and Laravel development, REST APIs, and database work with MySQL and PostgreSQL.
         </p>
       </div>
     </div>

@@ -126,32 +126,36 @@ function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
 
 const TechStack = () => {
   const [isActive, setIsActive] = useState(false);
+  const techStackRef = useRef<HTMLDivElement>(null);
+
+  const handleParallax = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const offsetX = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const offsetY = (event.clientY - bounds.top) / bounds.height - 0.5;
+    event.currentTarget.style.setProperty("--tech-parallax-x", `${offsetX * -8}px`);
+    event.currentTarget.style.setProperty("--tech-parallax-y", `${offsetY * -8}px`);
+  };
+
+  const resetParallax = (event: React.PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.style.setProperty("--tech-parallax-x", "0px");
+    event.currentTarget.style.setProperty("--tech-parallax-y", "0px");
+  };
 
   useEffect(() => {
-    const handleScroll = () => {
-      const workElem = document.getElementById("work");
-      if (workElem) {
-        const top = workElem.getBoundingClientRect().top;
-        setIsActive(top < window.innerHeight * 1.5);
-      } else {
-        setIsActive(true);
-      }
-    };
-    handleScroll();
-    document.querySelectorAll(".header a").forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          handleScroll();
-        }, 10);
-        setTimeout(() => {
-          clearInterval(interval);
-        }, 1000);
-      });
-    });
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    const element = techStackRef.current;
+    if (!element) return;
+    if (!("IntersectionObserver" in window)) {
+      setIsActive(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsActive(entry.isIntersecting),
+      { rootMargin: "150px" }
+    );
+    observer.observe(element);
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      observer.disconnect();
     };
   }, []);
   const materials = useMemo(() => {
@@ -170,10 +174,11 @@ const TechStack = () => {
   }, []);
 
   return (
-    <div className="techstack">
+    <div className="techstack" ref={techStackRef} onPointerMove={handleParallax} onPointerLeave={resetParallax}>
       <h2> My Techstack</h2>
 
       <Canvas
+        frameloop={isActive ? "always" : "never"}
         shadows
         gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
         camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
@@ -207,7 +212,7 @@ const TechStack = () => {
           environmentRotation={[0, 4, 2]}
         />
         <EffectComposer enableNormalPass={false}>
-          <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
+          <N8AO color="#07172b" aoRadius={2} intensity={1.15} />
         </EffectComposer>
       </Canvas>
     </div>

@@ -2,28 +2,61 @@ import { useEffect, useRef } from "react";
 import "./styles/WhatIDo.css";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+const specialties = [
+  {
+    title: "SQL & DATABASE DEVELOPMENT",
+    focus: "Databases & Data",
+    description:
+      "Organizing application data with SQL and database fundamentals. My experience includes MySQL, MongoDB, Firebase, and Firestore, along with database management, data validation, and dependable records for institutional and mobile systems.",
+    skills: ["SQL", "MySQL", "MongoDB", "Firebase", "Firestore", "DBMS", "Database Management", "Data Validation"],
+  },
+  {
+    title: "API & BACKEND DEVELOPMENT",
+    focus: "Application Connectivity",
+    description:
+      "Connecting mobile and web applications to backend services. I integrate REST APIs, handle JSON data, work with Firebase services, test endpoints with Postman, and debug client-server issues.",
+    skills: ["PHP", "Laravel", "REST APIs", "JSON", "Postman", "Firebase", "Authentication", "MVC", "Git & GitHub"],
+  },
+  {
+    title: "ERP & INSTITUTIONAL SYSTEMS",
+    focus: "Campus Operations",
+    description:
+      "Designing and maintaining ERP workflows and internal software for college operations. I support departmental processes, institutional records, system monitoring, and operational reports for data-informed decisions.",
+    skills: ["ERP Systems", "Workflow Design", "Internal Software", "Database Management", "Reporting", "Analytics", "Data Validation"],
+  },
+  {
+    title: "CROSS-PLATFORM MOBILE APPS",
+    focus: "Flutter & Android",
+    description:
+      "Building mobile applications with Flutter and Dart for ordering, voting, and daily content. My work includes responsive interfaces, navigation, API and Firebase integration, feature development, debugging, and performance improvements.",
+    skills: ["Flutter", "Dart", "Android", "Android Studio", "Firebase", "Firestore", "REST APIs", "JSON", "State Management"],
+  },
+  {
+    title: "WEB DEVELOPMENT & UI/UX",
+    focus: "Responsive Web Experiences",
+    description:
+      "Creating responsive websites and software interfaces for clients and organizations. I use modern web fundamentals, Bootstrap, and PHP, with attention to clear UI/UX and website performance.",
+    skills: ["HTML", "CSS", "JavaScript", "Bootstrap", "PHP", "Laravel", "Metronic", "Responsive UI", "UI/UX", "Performance Optimization"],
+  },
+];
+
 const WhatIDo = () => {
-  const containerRef = useRef<(HTMLDivElement | null)[]>([]);
-  const setRef = (el: HTMLDivElement | null, index: number) => {
-    containerRef.current[index] = el;
-  };
+  const containerRef = useRef<(HTMLElement | null)[]>([]);
+
   useEffect(() => {
-    if (ScrollTrigger.isTouch) {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.classList.remove("what-noTouch");
-          container.addEventListener("click", () => handleClick(container));
-        }
-      });
-    }
+    if (!ScrollTrigger.isTouch) return;
+    const handlers = new Map<HTMLElement, () => void>();
+    containerRef.current.forEach((container) => {
+      if (!container) return;
+      const handler = () => handleClick(container);
+      handlers.set(container, handler);
+      container.addEventListener("click", handler);
+    });
     return () => {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.removeEventListener("click", () => handleClick(container));
-        }
-      });
+      handlers.forEach((handler, container) => container.removeEventListener("click", handler));
     };
   }, []);
+
   return (
     <div className="whatIDO">
       <div className="what-box">
@@ -35,116 +68,40 @@ const WhatIDo = () => {
         </h2>
       </div>
       <div className="what-box">
-        <div className="what-box-in">
-          <div className="what-border2">
+        <div className="what-box-in" aria-label="Areas of expertise">
+          <div className="what-border2" aria-hidden="true">
             <svg width="100%">
-              <line
-                x1="0"
-                y1="0"
-                x2="0"
-                y2="100%"
-                stroke="white"
-                strokeWidth="2"
-                strokeDasharray="7,7"
-              />
-              <line
-                x1="100%"
-                y1="0"
-                x2="100%"
-                y2="100%"
-                stroke="white"
-                strokeWidth="2"
-                strokeDasharray="7,7"
-              />
+              <line x1="0" y1="0" x2="0" y2="100%" stroke="white" strokeWidth="2" strokeDasharray="7,7" />
+              <line x1="100%" y1="0" x2="100%" y2="100%" stroke="white" strokeWidth="2" strokeDasharray="7,7" />
             </svg>
           </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 0)}
-          >
-            <div className="what-border1">
-              <svg height="100%">
-                <line
-                  x1="0"
-                  y1="0"
-                  x2="100%"
-                  y2="0"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-                <line
-                  x1="0"
-                  y1="100%"
-                  x2="100%"
-                  y2="100%"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-              </svg>
-            </div>
-            <div className="what-corner"></div>
-
-            <div className="what-content-in">
-              <h3>SQL & DATABASE DEV</h3>
-              <h4>Focus & Expertise</h4>
-              <p>
-                Designing relational database schemas, writing optimized SQL stored procedures, triggers, views, and complex CTEs for high-throughput ERP and mobile application backends.
-              </p>
-              <h5>Skillset & tools</h5>
-              <div className="what-content-flex">
-                <div className="what-tags">MySQL</div>
-                <div className="what-tags">SQL Scripting</div>
-                <div className="what-tags">Stored Procedures</div>
-                <div className="what-tags">Query Optimization</div>
-                <div className="what-tags">Database Modeling</div>
-                <div className="what-tags">Normalization</div>
-                <div className="what-tags">Indexing</div>
-                <div className="what-tags">Window Functions</div>
-                <div className="what-tags">CTEs</div>
+          {specialties.map((specialty, index) => (
+            <article
+              className={`what-content${index === 0 ? " what-content-active" : ""}`}
+              key={specialty.title}
+              ref={(element) => { containerRef.current[index] = element; }}
+              tabIndex={0}
+              aria-label={`${specialty.title}: ${specialty.focus}`}
+            >
+              <div className="what-border1" aria-hidden="true">
+                <svg height="100%">
+                  <line x1="0" y1="0" x2="100%" y2="0" stroke="white" strokeWidth="2" strokeDasharray="6,6" />
+                  <line x1="0" y1="100%" x2="100%" y2="100%" stroke="white" strokeWidth="2" strokeDasharray="6,6" />
+                </svg>
               </div>
-              <div className="what-arrow"></div>
-            </div>
-          </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 1)}
-          >
-            <div className="what-border1">
-              <svg height="100%">
-                <line
-                  x1="0"
-                  y1="100%"
-                  x2="100%"
-                  y2="100%"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-              </svg>
-            </div>
-            <div className="what-corner"></div>
-            <div className="what-content-in">
-              <h3>DATA & BACKEND DEV</h3>
-              <h4>Focus & Expertise</h4>
-              <p>
-                Developing RESTful APIs, building database-driven Flutter and Web applications, configuring Firebase/Firestore services, and analyzing data using Power BI & Python.
-              </p>
-              <h5>Skillset & tools</h5>
-              <div className="what-content-flex">
-                <div className="what-tags">Python</div>
-                <div className="what-tags">Flutter</div>
-                <div className="what-tags">Power BI</div>
-                <div className="what-tags">Firebase</div>
-                <div className="what-tags">Firestore</div>
-                <div className="what-tags">REST APIs</div>
-                <div className="what-tags">JSON Parsing</div>
-                <div className="what-tags">Git & GitHub</div>
+              <div className="what-corner" aria-hidden="true" />
+              <div className="what-content-in">
+                <h3>{specialty.title}</h3>
+                <h4>{specialty.focus}</h4>
+                <p>{specialty.description}</p>
+                <h5>Skillset & tools</h5>
+                <div className="what-content-flex">
+                  {specialty.skills.map((skill) => <span className="what-tags" key={skill}>{skill}</span>)}
+                </div>
+                <div className="what-arrow" aria-hidden="true" />
               </div>
-              <div className="what-arrow"></div>
-            </div>
-          </div>
+            </article>
+          ))}
         </div>
       </div>
     </div>
@@ -153,17 +110,11 @@ const WhatIDo = () => {
 
 export default WhatIDo;
 
-function handleClick(container: HTMLDivElement) {
-  container.classList.toggle("what-content-active");
-  container.classList.remove("what-sibling");
-  if (container.parentElement) {
-    const siblings = Array.from(container.parentElement.children);
-
-    siblings.forEach((sibling) => {
-      if (sibling !== container) {
-        sibling.classList.remove("what-content-active");
-        sibling.classList.toggle("what-sibling");
-      }
-    });
-  }
+function handleClick(container: HTMLElement) {
+  const isOpening = !container.classList.contains("what-content-active");
+  container.parentElement?.querySelectorAll(".what-content").forEach((sibling) => {
+    sibling.classList.remove("what-content-active", "what-sibling");
+    if (sibling !== container && isOpening) sibling.classList.add("what-sibling");
+  });
+  if (isOpening) container.classList.add("what-content-active");
 }

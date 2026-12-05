@@ -10,8 +10,8 @@ const Contact = () => {
           <div className="contact-box">
             <h4>Email</h4>
             <p>
-              <a href="mailto:Melum9616@gmail.com" data-cursor="disable">
-                Melum9616@gmail.com
+              <a href="mailto:melvinmoses.dev@gmail.com" data-cursor="disable">
+                melvinmoses.dev@gmail.com
               </a>
             </p>
             <h4>Phone</h4>
@@ -21,7 +21,7 @@ const Contact = () => {
               </a>
             </p>
             <h4>Location</h4>
-            <p className="contact-location">Mysore, Karnataka, India</p>
+            <p className="contact-location">Mysuru, Karnataka, India</p>
           </div>
           <div className="contact-box">
             <h4>Social</h4>

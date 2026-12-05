@@ -44,39 +44,26 @@ export const handleHeadRotation = (
 ) => {
   if (!headBone) return;
   if (window.scrollY < 200) {
-    const maxRotation = Math.PI / 6;
+    const targetRotationY = THREE.MathUtils.clamp(mouseX * 0.2, -0.2, 0.2);
+    const targetRotationX = THREE.MathUtils.clamp(
+      -0.22 - mouseY * 0.16,
+      -0.38,
+      -0.06
+    );
     headBone.rotation.y = lerp(
       headBone.rotation.y,
-      mouseX * maxRotation,
+      targetRotationY,
       interpolationY
     );
-    let minRotationX = -0.3;
-    let maxRotationX = 0.4;
-    if (mouseY > minRotationX) {
-      if (mouseY < maxRotationX) {
-        headBone.rotation.x = lerp(
-          headBone.rotation.x,
-          -mouseY - 0.5 * maxRotation,
-          interpolationX
-        );
-      } else {
-        headBone.rotation.x = lerp(
-          headBone.rotation.x,
-          -maxRotation - 0.5 * maxRotation,
-          interpolationX
-        );
-      }
-    } else {
-      headBone.rotation.x = lerp(
-        headBone.rotation.x,
-        -minRotationX - 0.5 * maxRotation,
-        interpolationX
-      );
-    }
+    headBone.rotation.x = lerp(
+      headBone.rotation.x,
+      targetRotationX,
+      interpolationX
+    );
   } else {
     if (window.innerWidth > 1024) {
-      headBone.rotation.x = lerp(headBone.rotation.x, -0.4, 0.03);
-      headBone.rotation.y = lerp(headBone.rotation.y, -0.3, 0.03);
+      headBone.rotation.x = lerp(headBone.rotation.x, -0.28, 0.03);
+      headBone.rotation.y = lerp(headBone.rotation.y, -0.2, 0.03);
     }
   }
 };

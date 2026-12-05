@@ -1,7 +1,7 @@
 import { useEffect, useState, PropsWithChildren } from "react";
 import "./styles/Landing.css";
 
-const roles = ["SQL Developer", "Data Engineer", "Database Developer"];
+const roles = ["Software Developer", "ERP Architect", "Flutter Developer", "Backend Developer"];
 
 const Landing = ({ children }: PropsWithChildren) => {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -20,9 +20,7 @@ const Landing = ({ children }: PropsWithChildren) => {
           <div className="landing-intro">
             <h2>Hello! I'm</h2>
             <h1>
-              MELVIN
-              <br />
-              <span>MOSES</span>
+              MELVIN S MOSES
             </h1>
           </div>
           <div className="landing-info">
