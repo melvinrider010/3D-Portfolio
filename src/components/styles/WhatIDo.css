@@ -502,12 +502,65 @@
   .what-content h3 {
     font-size: clamp(19px, 4vw, 25px);
   }
+  .what-content p {
+    font-size: 14px;
+    line-height: 1.55;
+    font-weight: 350;
+  }
+  .what-content h4 {
+    font-size: 14px;
+    opacity: 0.78;
+  }
+  .what-content h5 {
+    font-size: 13px;
+  }
+  .what-tags {
+    font-size: 12px;
+    line-height: 1.35;
+  }
   .what-arrow {
     display: none;
   }
   .what-box-in > .what-content:is(:hover, :focus, .what-content-active) {
     background: linear-gradient(100deg, rgba(117, 169, 158, 0.08), transparent 85%);
     box-shadow: inset 2px 0 0 var(--teal);
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .whatIDO {
+    width: calc(100% - 28px);
+    padding: 28px 0 42px;
+  }
+  .what-box h2 {
+    margin: 24px 0 28px;
+    font-size: clamp(42px, 13vw, 54px);
+    line-height: 0.98;
+  }
+  .what-box:last-child {
+    min-height: 0;
+  }
+  .what-box-in {
+    gap: 12px;
+  }
+  .what-box-in > .what-content,
+  .what-box-in > .what-content:first-of-type,
+  .what-box-in > .what-content:hover,
+  .what-box-in > .what-content:focus,
+  .what-box-in > .what-content.what-content-active,
+  .what-box-in:hover > .what-content:not(:hover),
+  .what-box-in:focus-within > .what-content:not(:focus),
+  .what-box-in > .what-content.what-sibling {
+    padding: 18px 16px;
+  }
+  .what-content h3 {
+    font-size: clamp(17px, 5.3vw, 21px);
+  }
+  .what-content p {
+    margin: 10px 0;
+  }
+  .what-content-flex {
+    gap: 6px;
   }
 }
 

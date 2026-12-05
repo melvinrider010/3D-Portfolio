@@ -382,3 +382,49 @@ h2.landing-info-h2 {
     font-size: 42px;
   }
 }
+
+@media screen and (max-width: 600px) {
+  .landing-intro {
+    top: max(76px, calc(env(safe-area-inset-top) + 62px));
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+  .landing-intro h2 {
+    font-size: 16px;
+    letter-spacing: 1.4px;
+  }
+  .landing-intro h1 {
+    font-size: clamp(1.55rem, 7.9vw, 2.15rem);
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .character-model {
+    height: 66svh;
+    width: 128vw;
+    bottom: 15svh;
+  }
+  .landing-info {
+    width: calc(100% - 36px);
+    right: 50%;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+  .landing-info h3 {
+    font-size: 15px;
+    letter-spacing: 1.2px;
+  }
+  h2.landing-info-h2 {
+    font-size: clamp(1.45rem, 6.8vw, 1.9rem);
+    line-height: 1.12;
+    letter-spacing: 0.3px;
+    justify-content: center;
+    overflow-wrap: anywhere;
+  }
+  .landing-circle1,
+  .landing-circle2 {
+    width: 190px;
+    height: 190px;
+    filter: blur(45px);
+  }
+}

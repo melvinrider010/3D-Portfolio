@@ -81,3 +81,35 @@
     font-size: 18px;
   }
 }
+
+@media only screen and (max-width: 499px) {
+  .header {
+    width: 100%;
+    max-width: none;
+    align-items: center;
+    gap: 10px;
+    padding: max(12px, env(safe-area-inset-top)) 14px 12px;
+    margin-bottom: 0;
+    background: rgba(32, 40, 45, 0.88);
+    border-bottom: 1px solid rgba(242, 240, 232, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .navbar-title {
+    flex: 0 0 auto;
+    font-size: 13px;
+  }
+  .header ul {
+    flex: 1 1 auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(7px, 2.6vw, 12px);
+    font-size: clamp(9px, 2.6vw, 11px);
+  }
+  .header ul li {
+    color: var(--cream);
+    letter-spacing: 0.25px;
+    white-space: nowrap;
+  }
+}

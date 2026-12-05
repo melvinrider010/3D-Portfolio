@@ -3,8 +3,9 @@ import WorkImage from "./WorkImage";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import type { PointerEvent } from "react";
+import { MdClose, MdSearch } from "react-icons/md";
 
 gsap.registerPlugin(useGSAP);
 
@@ -47,6 +48,12 @@ const projectsData = [
 ];
 
 const Work = () => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const normalizedSearch = searchTerm.trim().toLowerCase();
+  const filteredProjects = projectsData.filter((project) =>
+    `${project.title} ${project.category} ${project.tools}`.toLowerCase().includes(normalizedSearch)
+  );
+
   const handleCardPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const bounds = event.currentTarget.getBoundingClientRect();
@@ -62,6 +69,7 @@ const Work = () => {
   };
 
   useEffect(() => {
+    if (window.matchMedia("(max-width: 1024px)").matches) return;
     const workSection = document.getElementById("work");
     if (!workSection) return;
 
@@ -87,9 +95,10 @@ const Work = () => {
       workSection.querySelectorAll(".work-card-partial").forEach((card) => card.classList.remove("work-card-partial"));
       document.body.classList.remove("work-is-active");
     };
-  }, []);
+  }, [searchTerm]);
 
   useGSAP(() => {
+    if (window.matchMedia("(max-width: 1024px)").matches || filteredProjects.length === 0) return;
     let translateX: number = 0;
 
     function setTranslateX() {
@@ -123,11 +132,12 @@ const Work = () => {
       ease: "none",
     });
 
+    requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => {
       timeline.kill();
       ScrollTrigger.getById("work")?.kill();
     };
-  }, []);
+  }, { dependencies: [searchTerm], revertOnUpdate: true });
 
   return (
     <div className="work-section" id="work">
@@ -135,8 +145,36 @@ const Work = () => {
         <h2>
           My <span>Work</span>
         </h2>
-        <div className="work-flex">
-          {projectsData.map((project, index) => (
+        <div className="work-tools">
+          <div className="project-search" role="search">
+            <label className="sr-only" htmlFor="project-search-input">Search projects by title, category, or technology</label>
+            <MdSearch aria-hidden="true" />
+            <input
+              id="project-search-input"
+              type="search"
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+              placeholder="Search projects or tools"
+              autoComplete="off"
+              aria-controls="work-project-results"
+            />
+            <span className="search-count" aria-live="polite">
+              {filteredProjects.length} {filteredProjects.length === 1 ? "match" : "matches"}
+            </span>
+            {searchTerm && (
+              <button
+                type="button"
+                className="clear-project-search"
+                aria-label="Clear project search"
+                onClick={() => setSearchTerm("")}
+              >
+                <MdClose aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </div>
+        <div className="work-flex" id="work-project-results">
+          {filteredProjects.map((project, index) => (
             <div
               className="work-box"
               key={index}
@@ -161,6 +199,9 @@ const Work = () => {
               />
             </div>
           ))}
+          {filteredProjects.length === 0 && (
+            <p className="project-search-empty" role="status">No projects match “{searchTerm}”. Try a tool like Flutter, Laravel, or MySQL.</p>
+          )}
         </div>
       </div>
     </div>
